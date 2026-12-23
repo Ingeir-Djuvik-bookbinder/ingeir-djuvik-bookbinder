@@ -51,6 +51,21 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .ded p{font-style:italic;font-size:clamp(25px,3.4vw,42px);line-height:1.3;max-width:20em;margin:auto}
 .ded p+p{font-style:normal;font-size:18px;color:var(--dim);margin-top:26px}
 .contact{text-align:center;padding:0 var(--g) clamp(48px,8vw,90px)}.contact p{color:var(--dim);font-style:italic;font-size:19px}.contact a{display:inline-block;margin-top:14px;padding:9px 22px;border:1px solid #c9a07c66;color:var(--a);font-size:17px;letter-spacing:.04em;transition:background .4s,border-color .4s}.contact a:hover{background:#c9a07c18;border-color:var(--a)}
+.film{padding:clamp(70px,10vw,140px) var(--g) clamp(40px,6vw,80px);max-width:1100px;margin-inline:auto}
+.film .eb{color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:14px;margin-bottom:14px}
+.film h2{font-size:clamp(34px,4.6vw,60px);line-height:1.08}.film .by{color:#c4a493;font-style:italic;font-size:20px;margin-top:10px}
+.film .fr{margin-top:34px;aspect-ratio:16/9;position:relative;background:radial-gradient(90% 80% at 20% 10%,#3a5c4a66,transparent 70%),radial-gradient(80% 90% at 90% 100%,#6a223077,transparent 70%),#0d1a1d;box-shadow:0 18px 60px #0008;overflow:hidden}
+.film .fr iframe,.film #play{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film #play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--fg,#efeeea);cursor:pointer;background:none}
+.film .pl{width:74px;height:74px;border-radius:50%;border:1px solid #c9a07caa;position:relative;transition:transform .8s ease,background .8s ease}
+.film .pl::after{content:"";position:absolute;left:30px;top:23px;border-left:20px solid #c9a07c;border-block:14px solid transparent}
+.film #play:hover .pl,.film #play:focus-visible .pl{transform:scale(1.08);background:#c9a07c1c}
+.film .pt{font-style:italic;font-size:20px;letter-spacing:.03em}
+.film .fl{margin-top:12px;font-size:16px}.film .fl a,.film .tk a{border-bottom:1px solid #c9a07c55}.film .fl a{color:var(--dim)}.film .fl a:hover{color:var(--a)}
+.film .tk{margin-top:clamp(46px,7vw,80px)}.film h3{font-weight:400;font-style:italic;font-size:24px;color:var(--a);margin-bottom:6px}
+.film ul{list-style:none;margin:0;padding:0}.film li{border-top:1px solid #c9a07c26}.film li:last-child{border-bottom:1px solid #c9a07c26}
+.film li a{display:block;padding:16px 0;border:0;transition:padding .5s ease}.film li a:hover{padding-left:10px}
+.film li b{font-weight:400;font-size:22px;display:block}.film li span{color:var(--dim);font-size:17px;display:block;margin-top:3px}
 .foot{padding:0 var(--g) max(36px,env(safe-area-inset-bottom,0px));color:var(--dim);font-size:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;gap:20px;padding:0 var(--g)}
 .bar button{min-height:54px}.bar span{color:var(--dim);align-self:center}
@@ -147,6 +162,14 @@ nav img{aspect-ratio:2.1;object-fit:cover}
 <section class="him" id="him"><figure><img src="ex-libris.jpg" width="800" height="1040" loading="lazy" alt="My bookplate, an etching: sewing a book at the frame, with scissors and thread on the table"><figcaption>My ex libris, by Julia Mordvinova</figcaption></figure>
 <div class="tx"><h2>At the sewing frame</h2><p>Bookbinding was never my profession. I taught drawing, colour and graphic design.</p><p>I bind the books I love, some of them many times over, and often draw their frontispieces and illustrations myself. I paint the edges and sew the endbands by hand.</p>
 <dl><dt>2018</dt><dd>Nordic Bookbinding, Honorable Award</dd><dt>2019</dt><dd>Society of Bookbinders International Competition, People’s Choice Award</dd><dt>2022</dt><dd>Society of Bookbinders International Competition</dd><dt>2025</dt><dd>Saga 2025, for the 900 years of Stavanger</dd></dl></div></section>
+<section class="film" id="film" aria-labelledby="filmh"><div class="fh"><p class="eb">Film</p><h2 id="filmh">The Bookbinder</h2><p class="by">Bokbindaren, a short documentary by Tormod Gilje Rossavik</p></div>
+<div class="fr"><button type="button" id="play" aria-label="Play the film The Bookbinder"><span class="pl" aria-hidden="true"></span><span class="pt">Watch the film</span></button></div>
+<p class="fl"><a href="https://www.youtube.com/watch?v=f72SywRQgIE" target="_blank" rel="noopener">Open on YouTube</a></p>
+<div class="tk"><h3>In conversation</h3><ul>
+<li><a href="https://www.youtube.com/watch?v=U1TOaIs75Sg" target="_blank" rel="noopener"><b>iBB Podcast #6</b><span>Award-winning hobbyist bookbinder from Norway · iBookBinding, 2020</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=TOa4EhdqKxY" target="_blank" rel="noopener"><b>iBB Podcast #14</b><span>Holiday Special, with Rita Udina and Mark Cockram · iBookBinding, December 2020</span></a></li>
+<li><a href="https://www.ibookbinding.com/blog/bookbinders-experience/profound-connection-with-nature-of-ingeir-djuviks-design-bindings/" target="_blank" rel="noopener"><b>Profound connection with nature</b><span>An article on his design bindings · iBookBinding, 2019</span></a></li>
+<li><a href="https://www.iddis.no/aktuelt/hva-gj%C3%B8r-en-stabel-med-ark-til-en-bok" target="_blank" rel="noopener"><b>Bibliofilia</b><span>Exhibition on bookbinding, with his design bindings · IDDIS, Stavanger</span></a></li></ul></div></section>
 <div class="ded"><p lang="it">Al mio maestro, uomo di una purezza e di una generosità rare.</p><p>Davide Sodini</p></div>
 <section class="contact"><p>Questions about a binding? Ingeir is happy to answer on Facebook.</p><a href="https://www.facebook.com/ingeir.djuvik" target="_blank" rel="noopener">Write to Ingeir on Facebook</a></section>
 <footer class="foot"><span>All bindings by Ingeir Djuvik</span><a href="#top" id="up">Back to the top</a></footer>
@@ -169,7 +192,7 @@ return `<section id="g${i}"><div class="land"><img src="${g[2]}.jpg" loading="la
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!calm&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
- document.querySelectorAll('.bk,.land,nav a,.intro p,.head,.him figure,.him .tx,.ded').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.95){e.classList.add('pre');io.observe(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('soft')))}})}
+ document.querySelectorAll('.bk,.land,nav a,.intro p,.head,.him figure,.him .tx,.film .fh,.ded').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.95){e.classList.add('pre');io.observe(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('soft')))}})}
 // thin snow, only over the winter pictures
 const sn=$('snow');let snowOn=0;
 if(!calm){const c=sn.getContext('2d'),F=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),z:.35+Math.random()*.65,p:Math.random()*6.3}));let W=0,Hh=0,last=0;
@@ -197,6 +220,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&hero.animate){
  top.complete?go():top.addEventListener('load',go,{once:true});
  let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww&&!$('home').hidden){ww=innerWidth;top.getAnimations().forEach(a=>a.effect.getKeyframes()[0].transform!=null&&a.cancel());drift(top,S[n])}});
 }
+$('play').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/f72SywRQgIE?autoplay=1&rel=0';f.title='The Bookbinder (Bokbindaren), a documentary by Tormod Gilje Rossavik';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('play').replaceWith(f)};
 let cur=null,pk=null,at=0,home=0;const cache={};
 const load=s=>cache[s]||(cache[s]=fetch('p/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[s];throw e}));
 const show=(s,push)=>{const d=D.find(x=>x.s==s);
