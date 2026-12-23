@@ -61,7 +61,7 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .film .pl::after{content:"";position:absolute;left:30px;top:23px;border-left:20px solid #c9a07c;border-block:14px solid transparent}
 .film #play:hover .pl,.film #play:focus-visible .pl{transform:scale(1.08);background:#c9a07c1c}
 .film .pt{font-style:italic;font-size:20px;letter-spacing:.03em}
-.film .fl{margin-top:12px;font-size:16px}.film .fl a,.film .tk a{border-bottom:1px solid #c9a07c55}.film .fl a{color:var(--dim)}.film .fl a:hover{color:var(--a)}
+.film .fn{margin-top:8px;font-size:15px;color:var(--dim);font-style:italic}.film .fn a{border-bottom:1px solid #c9a07c55}.film .fl{margin-top:12px;font-size:16px}.film .fl a,.film .tk a{border-bottom:1px solid #c9a07c55}.film .fl a{color:var(--dim)}.film .fl a:hover{color:var(--a)}
 .film .tk{margin-top:clamp(46px,7vw,80px)}.film h3{font-weight:400;font-style:italic;font-size:24px;color:var(--a);margin-bottom:6px}
 .film ul{list-style:none;margin:0;padding:0}.film li{border-top:1px solid #c9a07c26}.film li:last-child{border-bottom:1px solid #c9a07c26}
 .film li a{display:block;padding:16px 0;border:0;transition:padding .5s ease}.film li a:hover{padding-left:10px}
@@ -226,8 +226,9 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&hero.animate){
   if(vid!==id){vid=id;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=h;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';fr.replaceChildren(f)}
   document.querySelectorAll('.film li a').forEach(x=>x.classList.toggle('on',x.dataset.v===id));
   fr.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};
+ if(window.top!==window){document.querySelectorAll('.film [data-v]').forEach(a=>{a.target='_blank';a.rel='noopener'});const pl=$('play'),a=document.createElement('a');a.id='play';a.href='https://www.youtube.com/watch?v=f72SywRQgIE';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',pl.getAttribute('aria-label'));a.innerHTML=pl.innerHTML;pl.replaceWith(a);const n=document.createElement('p');n.className='fn';n.innerHTML='In this preview the films open on YouTube. On <a href="https://davilk7.github.io/ingeir-djuvik-bookbinder/" target="_blank" rel="noopener">the site itself</a> they play right here.';fl.parentNode.after(n)}else{
  $('play').onclick=()=>playV('f72SywRQgIE','The Bookbinder','Bokbindaren, a short documentary by Tormod Gilje Rossavik');
- document.querySelectorAll('.film [data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();playV(a.dataset.v,a.dataset.h,a.dataset.by)})}
+ document.querySelectorAll('.film [data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();playV(a.dataset.v,a.dataset.h,a.dataset.by)})}}
 let cur=null,pk=null,at=0,home=0;const cache={};
 const load=s=>cache[s]||(cache[s]=fetch('p/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[s];throw e}));
 const show=(s,push)=>{const d=D.find(x=>x.s==s);
