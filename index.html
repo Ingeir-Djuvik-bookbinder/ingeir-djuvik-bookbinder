@@ -66,6 +66,15 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .film ul{list-style:none;margin:0;padding:0}.film li{border-top:1px solid #c9a07c26}.film li:last-child{border-bottom:1px solid #c9a07c26}
 .film li a{display:block;padding:16px 0;border:0;transition:padding .5s ease}.film li a:hover{padding-left:10px}
 .film li a.on b{color:var(--a)}.film li b{font-weight:400;font-size:22px;display:block}.film li span{color:var(--dim);font-size:17px;display:block;margin-top:3px}
+.menu{position:fixed;z-index:30;top:max(14px,env(safe-area-inset-top));right:max(14px,var(--g));font-size:17px}
+.menu #mb{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 18px;color:#efeeea;background:#15272bb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #c9a07c40;cursor:pointer;letter-spacing:.03em;transition:border-color .4s,background .4s}
+.menu #mb:hover,.menu #mb[aria-expanded=true]{border-color:#c9a07c99;background:#15272bd9}
+.menu i{width:7px;height:7px;border-right:1px solid var(--a);border-bottom:1px solid var(--a);transform:translateY(-2px) rotate(45deg);transition:transform .4s}
+.menu #mb[aria-expanded=true] i{transform:translateY(1px) rotate(-135deg)}
+.menu ul{list-style:none;margin:6px 0 0;padding:6px 0;min-width:100%;background:#15272bf0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #c9a07c33;box-shadow:0 14px 40px #0007}
+.menu ul[hidden]{display:none}
+.menu li button{display:block;width:100%;text-align:left;padding:10px 18px;color:#efeeea;cursor:pointer;background:none;border:0;transition:color .3s,background .3s}
+.menu li button:hover,.menu li button:focus-visible{color:var(--a);background:#c9a07c14}
 .foot{padding:0 var(--g) max(36px,env(safe-area-inset-bottom,0px));color:var(--dim);font-size:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;gap:20px;padding:0 var(--g)}
 .bar button{min-height:54px}.bar span{color:var(--dim);align-self:center}
@@ -156,6 +165,7 @@ nav img{aspect-ratio:2.1;object-fit:cover}
 }
 </style></head><body>
 <main id="home">
+<div class="menu" id="menu"><button type="button" id="mb" aria-expanded="false" aria-controls="ml">My works<i aria-hidden="true"></i></button><ul id="ml" hidden><li><button type="button" data-to="nav">Gallery</button></li><li><button type="button" data-to="film">Videos</button></li></ul></div>
 <header class="hero"><img src="l/7.jpg" alt="Snow-covered mountains catching the last light above a dark valley" fetchpriority="high"><canvas id="snow" aria-hidden="true"></canvas><div><a id="plate" href="#him" data-g="him" aria-label="My ex libris"><img src="ex-small.jpg" width="400" height="520" alt=""></a><h1>Ingeir Djuvik</h1><p>Bookbinder, south-western Norway</p></div></header>
 <div class="intro"><p>I was twelve when I had my first lesson in bookbinding. I came back to it as a grown man, and work at the kitchen table.</p></div>
 <nav id="nav" aria-label="Folders"></nav>
@@ -230,6 +240,11 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&hero.animate){
  if(window.top!==window){document.querySelectorAll('.film [data-v]').forEach(a=>{a.target='_blank';a.rel='noopener'});const pl=$('play'),a=document.createElement('a');a.id='play';a.href='https://www.youtube.com/watch?v=f72SywRQgIE';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',pl.getAttribute('aria-label'));a.innerHTML=pl.innerHTML;pl.replaceWith(a);const n=document.createElement('p');n.className='fn';n.innerHTML='In this preview the films open on YouTube. On <a href="https://davilk7.github.io/ingeir-djuvik-bookbinder/" target="_blank" rel="noopener">the site itself</a> they play right here.';fl.parentNode.after(n)}else{
  $('play').onclick=()=>playV('f72SywRQgIE','The Bookbinder','Bokbindaren, a short documentary by Tormod Gilje Rossavik');
  document.querySelectorAll('.film [data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();playV(a.dataset.v,a.dataset.h,a.dataset.by)})}}
+{const mb=$('mb'),ml=$('ml'),set=o=>{ml.hidden=!o;mb.setAttribute('aria-expanded',o)};
+ mb.onclick=e=>{e.stopPropagation();set(ml.hidden)};
+ addEventListener('click',e=>{if(!$('menu').contains(e.target))set(false)});
+ addEventListener('keydown',e=>{if(e.key=='Escape'&&!ml.hidden){set(false);mb.focus()}});
+ ml.onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;set(false);const t=$(b.dataset.to);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}}
 let cur=null,pk=null,at=0,home=0;const cache={};
 const load=s=>cache[s]||(cache[s]=fetch('p/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[s];throw e}));
 const show=(s,push)=>{const d=D.find(x=>x.s==s);
