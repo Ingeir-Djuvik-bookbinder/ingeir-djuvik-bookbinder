@@ -137,6 +137,7 @@ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;fon
 nav a{padding:0}nav a span{display:block;overflow:hidden;margin-bottom:8px}
 nav img{aspect-ratio:2.1;object-fit:cover}
 .bk .im,.land{display:block;overflow:hidden}
+@media(max-width:759px){.hero #plate{width:clamp(240px,62vw,300px)}}
 @media(min-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}.hero #plate{position:absolute;right:0;bottom:0;margin:0}}
 @media(prefers-reduced-motion:no-preference){
 #book.in::before{animation:in 1.8s ease both}
