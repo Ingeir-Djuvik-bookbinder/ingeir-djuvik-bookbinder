@@ -66,15 +66,31 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .film ul{list-style:none;margin:0;padding:0}.film li{border-top:1px solid #c9a07c26}.film li:last-child{border-bottom:1px solid #c9a07c26}
 .film li a{display:block;padding:16px 0;border:0;transition:padding .5s ease}.film li a:hover{padding-left:10px}
 .film li a.on b{color:var(--a)}.film li b{font-weight:400;font-size:22px;display:block}.film li span{color:var(--dim);font-size:17px;display:block;margin-top:3px}
-.menu{position:fixed;z-index:30;top:max(14px,env(safe-area-inset-top));right:max(14px,var(--g));font-size:17px}
-.menu #mb{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 18px;color:#efeeea;background:#15272bb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #c9a07c40;cursor:pointer;letter-spacing:.03em;transition:border-color .4s,background .4s}
-.menu #mb:hover,.menu #mb[aria-expanded=true]{border-color:#c9a07c99;background:#15272bd9}
-.menu i{width:7px;height:7px;border-right:1px solid var(--a);border-bottom:1px solid var(--a);transform:translateY(-2px) rotate(45deg);transition:transform .4s}
-.menu #mb[aria-expanded=true] i{transform:translateY(1px) rotate(-135deg)}
-.menu ul{list-style:none;margin:6px 0 0;padding:6px 0;min-width:100%;background:#15272bf0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #c9a07c33;box-shadow:0 14px 40px #0007}
-.menu ul[hidden]{display:none}
-.menu li button{display:block;width:100%;text-align:left;padding:10px 18px;color:#efeeea;cursor:pointer;background:none;border:0;transition:color .3s,background .3s}
-.menu li button:hover,.menu li button:focus-visible{color:var(--a);background:#c9a07c14}
+.menu{position:fixed;z-index:30;top:max(14px,env(safe-area-inset-top));right:max(14px,var(--g))}
+.menu .hm-b{display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;border-radius:99px;border:1px solid #f4efe461;background:#15272b99;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#efeeea;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .35s,color .35s}
+.menu .hm-b svg{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.menu .hm-b:hover,.menu.open .hm-b{border-color:var(--a);color:var(--a)}
+.menu.open .hm-b svg{transform:rotate(180deg)}
+.menu .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid #f4efe480;background:#15272b99;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);align-items:center;justify-content:center;cursor:pointer;position:relative;z-index:2}
+.menu .burger i,.menu .burger i::before,.menu .burger i::after{display:block;width:17px;height:1.5px;background:#efeeea;position:relative;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
+.menu .burger i::before,.menu .burger i::after{content:"";position:absolute;left:0}.menu .burger i::before{top:-6px}.menu .burger i::after{top:6px}
+.menu .burger[aria-expanded=true] i{background:transparent}.menu .burger[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}.menu .burger[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+.menu ul{list-style:none;margin:0;position:absolute;right:0;top:calc(100% + 12px);min-width:240px;display:flex;flex-direction:column;gap:6px;padding:12px;background:#15272bf2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #c9a07c66;border-radius:18px;box-shadow:0 18px 40px -16px #000b;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
+.menu.open ul{visibility:visible;opacity:1;transform:none;transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s}
+.menu li button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:10px;color:#efeeea;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:none;border:0;transition:background .3s,color .3s}
+.menu li button:hover,.menu li button:focus-visible{background:#c9a07c29;color:var(--a)}
+@media(max-width:1180px){
+ .menu .hm-b{display:none}.menu .burger{display:flex}
+ .menu ul{position:fixed;inset:0;right:0;top:0;min-width:0;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none;padding:90px max(22px,var(--g)) 40px;gap:4px;justify-content:center;align-items:flex-start;z-index:1;
+  background:radial-gradient(90% 55% at 100% 100%,#6a2230aa,transparent 70%),radial-gradient(90% 55% at 0 0,#3a5c4a66,transparent 70%),#15272b;-webkit-backdrop-filter:none;backdrop-filter:none;
+  opacity:1;transform:none;clip-path:circle(0 at calc(100% - 37px) 37px);visibility:hidden;transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s}
+ .menu.open ul{clip-path:circle(150% at calc(100% - 37px) 37px);visibility:visible;transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s}
+ .menu li button{width:auto;padding:0;border-radius:0;font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.25;letter-spacing:-.02em;text-transform:none;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),color .3s}
+ .menu.open li button{opacity:1;transform:none}
+ .menu.open li:nth-child(1) button{transition-delay:.25s,.25s,0s}.menu.open li:nth-child(2) button{transition-delay:.35s,.35s,0s}.menu.open li:nth-child(3) button{transition-delay:.45s,.45s,0s}
+ .menu li button:hover,.menu li button:focus-visible{background:none}
+}
+@media(prefers-reduced-motion:reduce){.menu ul,.menu li button,.menu .hm-b svg{transition:none!important}}
 .gal{padding:clamp(70px,10vw,130px) var(--g) clamp(50px,7vw,100px);position:relative;isolation:isolate}
 .gal::before{content:"";position:absolute;z-index:-1;inset:0;width:100vw;pointer-events:none;background:radial-gradient(70% 45% at 8% 8%,#6a223033,transparent 70%),radial-gradient(80% 45% at 96% 96%,#3a5c4a38,transparent 70%),radial-gradient(50% 30% at 85% 12%,#c9a07c14,transparent 70%)}
 .gal .eb{color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:14px;margin-bottom:14px}
@@ -180,7 +196,7 @@ nav img{aspect-ratio:2.1;object-fit:cover}
 }
 </style></head><body>
 <main id="home">
-<div class="menu" id="menu"><button type="button" id="mb" aria-expanded="false" aria-controls="ml">Menu<i aria-hidden="true"></i></button><ul id="ml" hidden><li><button type="button" data-to="nav">My works</button></li><li><button type="button" data-to="gallery">Gallery</button></li><li><button type="button" data-to="film">Videos</button></li></ul></div>
+<div class="menu" id="menu"><button type="button" id="mb" class="hm-b" aria-expanded="false" aria-controls="ml"><span>Menu</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="bg" class="burger" aria-expanded="false" aria-controls="ml" aria-label="Open the menu"><i></i></button><ul id="ml"><li><button type="button" data-to="nav"><span>My works</span></button></li><li><button type="button" data-to="gallery"><span>Gallery</span></button></li><li><button type="button" data-to="film"><span>Videos</span></button></li></ul></div>
 <header class="hero"><img src="l/7.jpg" alt="Snow-covered mountains catching the last light above a dark valley" fetchpriority="high"><canvas id="snow" aria-hidden="true"></canvas><div><a id="plate" href="#him" data-g="him" aria-label="My ex libris"><img src="ex-small.jpg" width="400" height="520" alt=""></a><h1>Ingeir Djuvik</h1><p>Bookbinder, south-western Norway</p></div></header>
 <div class="intro"><p>I was twelve when I had my first lesson in bookbinding. I came back to it as a grown man, and work at the kitchen table.</p></div>
 <nav id="nav" aria-label="Folders"></nav>
@@ -257,11 +273,11 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&hero.animate){
  if(window.top!==window){document.querySelectorAll('.film [data-v]').forEach(a=>{a.target='_blank';a.rel='noopener'});const pl=$('play'),a=document.createElement('a');a.id='play';a.href='https://www.youtube.com/watch?v=f72SywRQgIE';a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',pl.getAttribute('aria-label'));a.innerHTML=pl.innerHTML;pl.replaceWith(a);const n=document.createElement('p');n.className='fn';n.innerHTML='In this preview the films open on YouTube. On <a href="https://davilk7.github.io/ingeir-djuvik-bookbinder/" target="_blank" rel="noopener">the site itself</a> they play right here.';fl.parentNode.after(n)}else{
  $('play').onclick=()=>playV('f72SywRQgIE','The Bookbinder','Bokbindaren, a short documentary by Tormod Gilje Rossavik');
  document.querySelectorAll('.film [data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();playV(a.dataset.v,a.dataset.h,a.dataset.by)})}}
-{const mb=$('mb'),ml=$('ml'),set=o=>{ml.hidden=!o;mb.setAttribute('aria-expanded',o)};
- mb.onclick=e=>{e.stopPropagation();set(ml.hidden)};
- addEventListener('click',e=>{if(!$('menu').contains(e.target))set(false)});
- addEventListener('keydown',e=>{if(e.key=='Escape'&&!ml.hidden){set(false);mb.focus()}});
- ml.onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;set(false);const t=$(b.dataset.to);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}}
+{const M=$('menu'),mb=$('mb'),bg=$('bg'),ml=$('ml'),set=o=>{M.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close the menu':'Open the menu')},tog=e=>{e.stopPropagation();set(!M.classList.contains('open'))};
+ mb.onclick=tog;bg.onclick=tog;
+ addEventListener('click',e=>{if(!M.contains(e.target))set(false)});
+ addEventListener('keydown',e=>{if(e.key=='Escape'&&M.classList.contains('open')){set(false);(getComputedStyle(bg).display=='none'?mb:bg).focus()}});
+ ml.onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;set(false);const t=$(b.dataset.to);if(t)Promise.resolve(window.galGo&&window.galGo()).then(()=>setTimeout(()=>{const bh=calm?'auto':'smooth';t.scrollIntoView({behavior:bh,block:'start'});let n=0;const fix=()=>{if(n++>5)return;const d=t.getBoundingClientRect().top;if(Math.abs(d)>10&&innerHeight+scrollY<document.documentElement.scrollHeight-4){t.scrollIntoView({behavior:bh,block:'start'});setTimeout(fix,1300)}};setTimeout(fix,1500)},getComputedStyle(bg).display=='none'?60:260))}}
 let cur=null,pk=null,at=0,home=0;const cache={};
 const load=s=>cache[s]||(cache[s]=fetch('p/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[s];throw e}));
 const show=(s,push)=>{const d=D.find(x=>x.s==s);
@@ -289,8 +305,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-b
   else show(t.dataset.s,true)}
  else if('back' in t.dataset){!calm&&document.startViewTransition?document.startViewTransition(()=>show(null)):show(null)}
  else if(pk){pic(+t.dataset.i);$('vw').showModal()}});
-{const gm=$('gm');let started=0;
- const go=()=>{if(started)return;started=1;fetch('g.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>{
+{const gm=$('gm');let started=0,pr=Promise.resolve();
+ const go=window.galGo=()=>{if(started)return pr;started=1;return pr=fetch('g.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>{
   const f=document.createDocumentFragment();
   g.m.forEach(([s,i,r],k)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--r',r);b.dataset.gs=s;b.dataset.gi=i;
    const d=D.find(x=>x.s==s);b.setAttribute('aria-label',(d?d.t:'Binding')+', photograph '+(i+1));
