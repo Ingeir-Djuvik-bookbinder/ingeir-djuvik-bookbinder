@@ -65,7 +65,7 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .film .tk{margin-top:clamp(46px,7vw,80px)}.film h3{font-weight:400;font-style:italic;font-size:24px;color:var(--a);margin-bottom:6px}
 .film ul{list-style:none;margin:0;padding:0}.film li{border-top:1px solid #c9a07c26}.film li:last-child{border-bottom:1px solid #c9a07c26}
 .film li a{display:block;padding:16px 0;border:0;transition:padding .5s ease}.film li a:hover{padding-left:10px}
-.film li b{font-weight:400;font-size:22px;display:block}.film li span{color:var(--dim);font-size:17px;display:block;margin-top:3px}
+.film li a.on b{color:var(--a)}.film li b{font-weight:400;font-size:22px;display:block}.film li span{color:var(--dim);font-size:17px;display:block;margin-top:3px}
 .foot{padding:0 var(--g) max(36px,env(safe-area-inset-bottom,0px));color:var(--dim);font-size:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;gap:20px;padding:0 var(--g)}
 .bar button{min-height:54px}.bar span{color:var(--dim);align-self:center}
@@ -165,9 +165,10 @@ nav img{aspect-ratio:2.1;object-fit:cover}
 <section class="film" id="film" aria-labelledby="filmh"><div class="fh"><p class="eb">Film</p><h2 id="filmh">The Bookbinder</h2><p class="by">Bokbindaren, a short documentary by Tormod Gilje Rossavik</p></div>
 <div class="fr"><button type="button" id="play" aria-label="Play the film The Bookbinder"><span class="pl" aria-hidden="true"></span><span class="pt">Watch the film</span></button></div>
 <p class="fl"><a href="https://www.youtube.com/watch?v=f72SywRQgIE" target="_blank" rel="noopener">Open on YouTube</a></p>
-<div class="tk"><h3>In conversation</h3><ul>
-<li><a href="https://www.youtube.com/watch?v=U1TOaIs75Sg" target="_blank" rel="noopener"><b>iBB Podcast #6</b><span>Award-winning hobbyist bookbinder from Norway · iBookBinding, 2020</span></a></li>
-<li><a href="https://www.youtube.com/watch?v=TOa4EhdqKxY" target="_blank" rel="noopener"><b>iBB Podcast #14</b><span>Holiday Special, with Rita Udina and Mark Cockram · iBookBinding, December 2020</span></a></li>
+<div class="tk"><h3>More to watch</h3><ul>
+<li><a href="https://www.youtube.com/watch?v=f72SywRQgIE" data-v="f72SywRQgIE" data-h="The Bookbinder" data-by="Bokbindaren, a short documentary by Tormod Gilje Rossavik"><b>The Bookbinder</b><span>Bokbindaren, the documentary above · Tormod Gilje Rossavik</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=U1TOaIs75Sg" data-v="U1TOaIs75Sg" data-h="In conversation, iBB Podcast #6" data-by="Award-winning hobbyist bookbinder from Norway · iBookBinding, 2020"><b>iBB Podcast #6</b><span>Award-winning hobbyist bookbinder from Norway · iBookBinding, 2020</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=TOa4EhdqKxY" data-v="TOa4EhdqKxY" data-h="In conversation, iBB Podcast #14" data-by="Holiday Special, with Rita Udina and Mark Cockram · iBookBinding, December 2020"><b>iBB Podcast #14</b><span>Holiday Special, with Rita Udina and Mark Cockram · iBookBinding, December 2020</span></a></li>
 <li><a href="https://www.ibookbinding.com/blog/bookbinders-experience/profound-connection-with-nature-of-ingeir-djuviks-design-bindings/" target="_blank" rel="noopener"><b>Profound connection with nature</b><span>An article on his design bindings · iBookBinding, 2019</span></a></li>
 <li><a href="https://www.iddis.no/aktuelt/hva-gj%C3%B8r-en-stabel-med-ark-til-en-bok" target="_blank" rel="noopener"><b>Bibliofilia</b><span>Exhibition on bookbinding, with his design bindings · IDDIS, Stavanger</span></a></li></ul></div></section>
 <div class="ded"><p lang="it">Al mio maestro, uomo di una purezza e di una generosità rare.</p><p>Davide Sodini</p></div>
@@ -220,7 +221,13 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&hero.animate){
  top.complete?go():top.addEventListener('load',go,{once:true});
  let ww=innerWidth;addEventListener('resize',()=>{if(innerWidth!=ww&&!$('home').hidden){ww=innerWidth;top.getAnimations().forEach(a=>a.effect.getKeyframes()[0].transform!=null&&a.cancel());drift(top,S[n])}});
 }
-$('play').onclick=()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/f72SywRQgIE?autoplay=1&rel=0';f.title='The Bookbinder (Bokbindaren), a documentary by Tormod Gilje Rossavik';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('play').replaceWith(f)};
+{const fr=document.querySelector('.film .fr'),fh=document.querySelector('.film h2'),fb=document.querySelector('.film .by'),fl=document.querySelector('.film .fl a');let vid=null;
+ const playV=(id,h,by)=>{fh.textContent=h;fb.textContent=by;fl.href='https://www.youtube.com/watch?v='+id;
+  if(vid!==id){vid=id;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=h;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';fr.replaceChildren(f)}
+  document.querySelectorAll('.film li a').forEach(x=>x.classList.toggle('on',x.dataset.v===id));
+  fr.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};
+ $('play').onclick=()=>playV('f72SywRQgIE','The Bookbinder','Bokbindaren, a short documentary by Tormod Gilje Rossavik');
+ document.querySelectorAll('.film [data-v]').forEach(a=>a.onclick=e=>{e.preventDefault();playV(a.dataset.v,a.dataset.h,a.dataset.by)})}
 let cur=null,pk=null,at=0,home=0;const cache={};
 const load=s=>cache[s]||(cache[s]=fetch('p/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[s];throw e}));
 const show=(s,push)=>{const d=D.find(x=>x.s==s);
