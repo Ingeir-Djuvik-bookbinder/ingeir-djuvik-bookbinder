@@ -51,6 +51,7 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .ded{padding:clamp(40px,8vw,110px) var(--g) clamp(80px,12vw,170px);text-align:center}
 .ded p{font-style:italic;font-size:clamp(25px,3.4vw,42px);line-height:1.3;max-width:20em;margin:auto}
 .ded p+p{font-style:normal;font-size:18px;color:var(--dim);margin-top:26px}
+.contact .cb{display:flex;justify-content:center;flex-wrap:wrap;gap:0 12px}.contact a{margin-inline:0}.contact .ca{margin-top:14px;font-size:16px;font-style:normal;letter-spacing:.06em;color:#e6919f;user-select:all}
 .contact{text-align:center;padding:0 var(--g) clamp(48px,8vw,90px)}.contact p{color:var(--dim);font-style:italic;font-size:19px}.contact a{display:inline-block;margin-top:14px;padding:9px 22px;border:1px solid #c9a07c66;color:var(--a);font-size:17px;letter-spacing:.04em;transition:background .4s,border-color .4s}.contact a:hover{background:#c9a07c18;border-color:var(--a)}
 .film{padding:clamp(70px,10vw,140px) var(--g) clamp(40px,6vw,80px);max-width:1100px;margin-inline:auto}
 .film .eb{color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:14px;margin-bottom:14px}
@@ -78,18 +79,18 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 .menu .burger[aria-expanded=true] i{background:transparent}.menu .burger[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}.menu .burger[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
 .menu ul{list-style:none;margin:0;position:absolute;right:0;top:calc(100% + 12px);min-width:240px;display:flex;flex-direction:column;gap:6px;padding:12px;background:#15272bf2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #c9a07c66;border-radius:18px;box-shadow:0 18px 40px -16px #000b;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
 .menu.open ul{visibility:visible;opacity:1;transform:none;transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s}
-.menu li button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:10px;color:#efeeea;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:none;border:0;transition:background .3s,color .3s}
-.menu li button:hover,.menu li button:focus-visible{background:#c9a07c29;color:var(--a)}
+.menu li button,.menu li a{display:block;text-decoration:none;box-sizing:border-box;width:100%;text-align:left;padding:12px 14px;border-radius:10px;color:#efeeea;font:inherit;font-size:14px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:none;border:0;transition:background .3s,color .3s}
+.menu li button:hover,.menu li a:hover,.menu li button:focus-visible,.menu li a:focus-visible{background:#c9a07c29;color:var(--a)}
 @media(max-width:1180px){
  .menu .hm-b{display:none}.menu .burger{display:flex}
  .menu ul{position:fixed;inset:0;right:0;top:0;min-width:0;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none;padding:90px max(22px,var(--g)) 40px;gap:4px;justify-content:center;align-items:flex-start;z-index:1;
   background:radial-gradient(90% 55% at 100% 100%,#6a2230aa,transparent 70%),radial-gradient(90% 55% at 0 0,#3a5c4a66,transparent 70%),#15272b;-webkit-backdrop-filter:none;backdrop-filter:none;
   opacity:1;transform:none;clip-path:circle(0 at calc(100% - 37px) 37px);visibility:hidden;transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s}
  .menu.open ul{clip-path:circle(150% at calc(100% - 37px) 37px);visibility:visible;transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s}
- .menu li button{width:auto;padding:0;border-radius:0;font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.25;letter-spacing:-.02em;text-transform:none;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),color .3s}
- .menu.open li button{opacity:1;transform:none}
- .menu.open li:nth-child(1) button{transition-delay:.25s,.25s,0s}.menu.open li:nth-child(2) button{transition-delay:.35s,.35s,0s}.menu.open li:nth-child(3) button{transition-delay:.45s,.45s,0s}.menu.open li:nth-child(4) button{transition-delay:.55s,.55s,0s}
- .menu li button:hover,.menu li button:focus-visible{background:none}
+ .menu li button,.menu li a{width:auto;padding:0;border-radius:0;font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.25;letter-spacing:-.02em;text-transform:none;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),color .3s}
+ .menu.open li button,.menu.open li a{opacity:1;transform:none}
+ .menu.open li:nth-child(1) button,.menu.open li:nth-child(1) a{transition-delay:.25s,.25s,0s}.menu.open li:nth-child(2) button,.menu.open li:nth-child(2) a{transition-delay:.35s,.35s,0s}.menu.open li:nth-child(3) button,.menu.open li:nth-child(3) a{transition-delay:.45s,.45s,0s}.menu.open li:nth-child(4) a{transition-delay:.55s,.55s,0s}.menu.open li:nth-child(5) a{transition-delay:.65s,.65s,0s}.menu.open li:nth-child(6) a{transition-delay:.75s,.75s,0s}.menu.open li:nth-child(4) button,.menu.open li:nth-child(4) a{transition-delay:.55s,.55s,0s}
+ .menu li button:hover,.menu li a:hover,.menu li button:focus-visible,.menu li a:focus-visible{background:none}
 }
 @media(prefers-reduced-motion:reduce){.menu ul,.menu li button,.menu .hm-b svg{transition:none!important}}
 /* a touch more life for the phone photographs (about 3.5%) */
@@ -283,7 +284,7 @@ el.textContent=el.textContent.replace(/#[0-9a-fA-F]{3,8}\b/g,function(m){return(
 </script>
 </head><body>
 <main id="home">
-<div class="menu" id="menu"><button type="button" id="mb" class="hm-b" aria-expanded="false" aria-controls="ml"><span>Menu</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="bg" class="burger" aria-expanded="false" aria-controls="ml" aria-label="Open the menu"><i></i></button><ul id="ml"><li><button type="button" data-to="nav"><span>My works</span></button></li><li><button type="button" data-to="gallery"><span>Gallery</span></button></li><li><button type="button" data-draw><span>Drawings</span></button></li><li><button type="button" data-to="film"><span>Videos</span></button></li></ul></div>
+<div class="menu" id="menu"><button type="button" id="mb" class="hm-b" aria-expanded="false" aria-controls="ml"><span>Menu</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" id="bg" class="burger" aria-expanded="false" aria-controls="ml" aria-label="Open the menu"><i></i></button><ul id="ml"><li><button type="button" data-to="nav"><span>My works</span></button></li><li><button type="button" data-to="gallery"><span>Gallery</span></button></li><li><button type="button" data-draw><span>Drawings</span></button></li><li><button type="button" data-to="film"><span>Videos</span></button></li><li><a href="https://www.facebook.com/ingeir.djuvik" target="_blank" rel="noopener">Facebook</a></li><li><a href="mailto:dingeir@hotmail.com">Email</a></li></ul></div>
 <header class="hero"><img src="l/7.jpg" alt="Snow-covered mountains catching the last light above a dark valley" fetchpriority="high"><canvas id="snow" aria-hidden="true"></canvas><div><a id="plate" href="#him" data-g="him" aria-label="My ex libris"><img src="ex-small.jpg" width="400" height="520" alt=""></a><h1>Ingeir Djuvik</h1><p>Bookbinder, south-western Norway</p></div></header>
 <div class="intro"><p>I was twelve when I had my first lesson in bookbinding. I came back to it as a grown man, and work at the kitchen table.</p></div>
 <nav id="nav" aria-label="Folders"></nav>
@@ -302,7 +303,7 @@ el.textContent=el.textContent.replace(/#[0-9a-fA-F]{3,8}\b/g,function(m){return(
 <li><a href="https://www.ibookbinding.com/blog/bookbinders-experience/profound-connection-with-nature-of-ingeir-djuviks-design-bindings/" target="_blank" rel="noopener"><b>Profound connection with nature</b><span>An article on his design bindings · iBookBinding, 2019</span></a></li>
 <li><a href="https://www.iddis.no/aktuelt/hva-gj%C3%B8r-en-stabel-med-ark-til-en-bok" target="_blank" rel="noopener"><b>Bibliofilia</b><span>Exhibition on bookbinding, with his design bindings · IDDIS, Stavanger</span></a></li></ul></div></section>
 <div class="ded"><p lang="it">Al mio maestro, uomo di una purezza e di una generosità rare.</p><p>Davide Sodini</p></div>
-<section class="contact"><p>Questions about a binding? Ingeir is happy to answer on Facebook.</p><a href="https://www.facebook.com/ingeir.djuvik" target="_blank" rel="noopener">Write to Ingeir on Facebook</a></section>
+<section class="contact" id="contact"><p>Questions about a binding? Write to Ingeir, by email or on Facebook.</p><div class="cb"><a href="mailto:dingeir@hotmail.com">Email</a><a href="https://www.facebook.com/ingeir.djuvik" target="_blank" rel="noopener">Facebook</a></div><p class="ca">dingeir@hotmail.com</p></section>
 <footer class="foot"><span>All bindings by Ingeir Djuvik</span><a href="#top" id="up">Back to the top</a></footer>
 </main>
 <main id="book" hidden></main>
@@ -366,7 +367,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&hero.animate){
  mb.onclick=tog;bg.onclick=tog;
  addEventListener('click',e=>{if(!M.contains(e.target))set(false)});
  addEventListener('keydown',e=>{if(e.key=='Escape'&&M.classList.contains('open')){set(false);(getComputedStyle(bg).display=='none'?mb:bg).focus()}});
- ml.onclick=e=>{if(e.target.closest('[data-draw]')){set(false);const f=()=>show('drawings',true);!calm&&document.startViewTransition?document.startViewTransition(f):f();return}const b=e.target.closest('[data-to]');if(!b)return;set(false);const t=$(b.dataset.to);if(t)Promise.resolve(window.galGo&&window.galGo()).then(()=>setTimeout(()=>{const bh=calm?'auto':'smooth';t.scrollIntoView({behavior:bh,block:'start'});let n=0;const fix=()=>{if(n++>5)return;const d=t.getBoundingClientRect().top;if(Math.abs(d)>10&&innerHeight+scrollY<document.documentElement.scrollHeight-4){t.scrollIntoView({behavior:bh,block:'start'});setTimeout(fix,1300)}};setTimeout(fix,1500)},getComputedStyle(bg).display=='none'?60:260))}}
+ ml.onclick=e=>{if(e.target.closest('a')){set(false);return}if(e.target.closest('[data-draw]')){set(false);const f=()=>show('drawings',true);!calm&&document.startViewTransition?document.startViewTransition(f):f();return}const b=e.target.closest('[data-to]');if(!b)return;set(false);const t=$(b.dataset.to);if(t)Promise.resolve(window.galGo&&window.galGo()).then(()=>setTimeout(()=>{const bh=calm?'auto':'smooth';t.scrollIntoView({behavior:bh,block:'start'});let n=0;const fix=()=>{if(n++>5)return;const d=t.getBoundingClientRect().top;if(Math.abs(d)>10&&innerHeight+scrollY<document.documentElement.scrollHeight-4){t.scrollIntoView({behavior:bh,block:'start'});setTimeout(fix,1300)}};setTimeout(fix,1500)},getComputedStyle(bg).display=='none'?60:260))}}
 let cur=null,pk=null,at=0,home=0;
 const LD='onload="this.classList.add(\'ld\')"';
 const shots=d=>d.p.map((r,i)=>({u:`p/${d.s}/${i}.jpg`,t:`t/${d.s}-${i}.jpg`,r,a:d.t+', photograph '+(i+1),c:''}));
