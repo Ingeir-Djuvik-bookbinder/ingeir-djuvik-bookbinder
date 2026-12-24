@@ -94,6 +94,12 @@ dl{margin-top:40px;display:grid;grid-template-columns:4em minmax(0,1fr);gap:14px
 /* a touch more life for the phone photographs (about 3.5%) */
 img{filter:saturate(1.035) contrast(1.02)}
 .him figure img,#plate img{filter:none}
+/* book titles in soft capitals */
+.bk h3,.next h2,.about h1{text-transform:uppercase;font-weight:400;letter-spacing:.07em}
+.bk h3{font-size:16.5px;line-height:1.4}
+.about h1{font-size:clamp(26px,3.7vw,48px);line-height:1.22;max-width:16em;letter-spacing:.06em}
+.next h2{font-size:clamp(22px,3vw,36px);line-height:1.2}
+.bk:hover h3{font-style:normal;letter-spacing:.09em}.bk h3{transition:letter-spacing .8s ease,color .8s ease}
 .gal{padding:clamp(70px,10vw,130px) var(--g) clamp(50px,7vw,100px);position:relative;isolation:isolate}
 .gal::before{content:"";position:absolute;z-index:-1;inset:0;width:100vw;pointer-events:none;background:radial-gradient(70% 45% at 8% 8%,#6a223033,transparent 70%),radial-gradient(80% 45% at 96% 96%,#3a5c4a38,transparent 70%),radial-gradient(50% 30% at 85% 12%,#c9a07c14,transparent 70%)}
 .gal .eb{color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:14px;margin-bottom:14px}
