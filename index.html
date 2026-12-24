@@ -100,6 +100,11 @@ img{filter:saturate(1.035) contrast(1.02)}
 .about h1{font-size:clamp(26px,3.7vw,48px);line-height:1.22;max-width:16em;letter-spacing:.06em}
 .next h2{font-size:clamp(22px,3vw,36px);line-height:1.2}
 .bk:hover h3{font-style:normal;letter-spacing:.09em}.bk h3{transition:letter-spacing .8s ease,color .8s ease}
+nav a,.head h2{text-transform:uppercase;font-weight:400;letter-spacing:.08em}
+.head h2{font-size:clamp(30px,4.2vw,56px);line-height:1.1}
+/* author lines: a bright rosy bordeaux, complementary to the green */
+.about h1+p,.bk p{color:#e6919f}
+.bk:hover p{color:#f3aab6}
 .gal{padding:clamp(70px,10vw,130px) var(--g) clamp(50px,7vw,100px);position:relative;isolation:isolate}
 .gal::before{content:"";position:absolute;z-index:-1;inset:0;width:100vw;pointer-events:none;background:radial-gradient(70% 45% at 8% 8%,#6a223033,transparent 70%),radial-gradient(80% 45% at 96% 96%,#3a5c4a38,transparent 70%),radial-gradient(50% 30% at 85% 12%,#c9a07c14,transparent 70%)}
 .gal .eb{color:var(--a);letter-spacing:.2em;text-transform:uppercase;font-size:14px;margin-bottom:14px}
@@ -153,13 +158,13 @@ img{filter:saturate(1.035) contrast(1.02)}
 nav span::after{background:radial-gradient(90% 100% at 100% 100%,#7a2a3a55,transparent 70%),linear-gradient(transparent 60%,#15272b88)}
 .head span{color:#c4a493}
 .bk:hover h3{color:#e8cdb8}
-.bk p,.bk>div>span{transition:color .8s ease}.bk:hover p{color:#c4a493}
+.bk p,.bk>div>span{transition:color .8s ease}.bk:hover p{color:#f3aab6}
 .him dt{color:var(--a)}
 .him h2{background:linear-gradient(100deg,#efeeea 55%,#d9b49a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ded::after{content:"";position:absolute;z-index:-1;inset:0;width:100vw;pointer-events:none;background:radial-gradient(75% 70% at 50% 55%,#7a2a3a30,#7a2a3a18 35%,#c9a07c0a 60%,transparent 90%)}
 .ded p+p{color:var(--a)}
 .about blockquote{border-left:2px solid transparent;border-image:linear-gradient(#8a3446,#c9a07c) 1;padding-left:18px}
-.about h1+p{color:#c4a493}
+.about h1+p{color:#e6919f}
 .next p{color:var(--a)}
 .next{position:relative}.next::before{content:"";position:absolute;left:0;right:0;top:34px;height:42vh;pointer-events:none;background:radial-gradient(90% 100% at 0% 100%,#7a2a3a50,transparent 70%)}
 dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:none;color:var(--ink);overflow:hidden;touch-action:none;overscroll-behavior:contain;--o:1}
@@ -194,7 +199,7 @@ dialog.z #cp,dialog.z #dots{opacity:0}
 .hero #plate img{position:static;height:auto;width:100%}
 #plate:hover{transform:translateY(-4px)}
 #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 5s ease}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;font-size:clamp(23px,2.4vw,34px)}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;font-size:clamp(19px,2.1vw,28px)}
 nav a{padding:0}nav a span{display:block;overflow:hidden;margin-bottom:8px}
 nav img{aspect-ratio:2.1;object-fit:cover}
 .bk .im,.land{display:block;overflow:hidden}
@@ -331,13 +336,23 @@ const draw=()=>{const m=$('draw');if(!m.firstChild){let n=0;const all=[],bt=(p,a
  pk=m.all;$('home').hidden=$('book').hidden=true;m.hidden=false;document.title='Drawings, Ingeir Djuvik';scrollTo(0,0);
  if(!calm&&'IntersectionObserver' in window&&!m.io){m.io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');m.io.unobserve(e.target)}}),{rootMargin:'0px 0px -7% 0px'});
   m.querySelectorAll('.wk,.set>h2,.set figure').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight*.95){e.classList.add('pre');m.io.observe(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('soft')))}})}};
+// on phones the book title is fitted to one line (the type size adapts to the title)
+const fitT=()=>{const h=document.querySelector('#book .about h1');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';h.style.maxWidth='';
+ if(innerWidth>=760||$('book').hidden)return;
+ const fs=parseFloat(getComputedStyle(h).fontSize),av=h.parentElement.clientWidth;if(!av)return;
+ h.style.whiteSpace='nowrap';h.style.maxWidth='none';const w=h.scrollWidth;
+ if(w<=av)return;const n=Math.floor(fs*av/w*.985*10)/10;
+ if(n<15){h.style.whiteSpace='';h.style.maxWidth='none';h.style.textWrap='balance';let f=fs;const L=()=>Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight));
+  while(f>15&&L()>2){f-=1;h.style.fontSize=f+'px'}return}
+ h.style.fontSize=n+'px'};
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitT,120)});if(document.fonts)document.fonts.ready.then(fitT);
 const show=(s,push)=>{if(s=='drawings'){if(!cur)home=scrollY;cur={s,t:'Drawings'};draw();if(push)try{history.pushState({s},'')}catch(e){}return}
  $('draw').hidden=true;const d=D.find(x=>x.s==s);
  if(!d){if(!$('home').hidden){cur=null;return}cur=null;$('book').hidden=true;$('home').hidden=false;document.title='Ingeir Djuvik';scrollTo(0,home);return}
  if(!cur)home=scrollY;cur=d;pk=null;$('book').className='k'+d.g;{const c=PAL[d.s]||[];c.forEach((v,i)=>$('book').style.setProperty('--c'+(i+1),'#'+v));$('book').classList.remove('in');void $('book').offsetWidth;$('book').classList.add('in')}
  const n=D[(D.indexOf(d)+1)%D.length];
  $('book').innerHTML=`<div class="bar"><button data-back>All bindings</button><span>${G[d.g][0]}</span></div><img id="cv" src="c/${d.s}.jpg" width="1200" height="${H(d.r)}" alt="${E(d.t)}, open binding seen from outside"><div class="about"><div><h1>${E(d.t)}</h1><p>${E([d.b,by(d)].filter(Boolean).join('. '))}</p></div><div>${d.q?`<blockquote>“${E(d.q)}”</blockquote>`:''}<p class="d">${E(d.x)}</p>${POD[d.s]?`<p class="pod"><em>From the podcast</em>${E(POD[d.s][0])} <a href="https://www.youtube.com/watch?v=U1TOaIs75Sg&t=${POD[d.s][1]}s" target="_blank" rel="noopener">Listen at ${Math.floor(POD[d.s][1]/60)}:${String(POD[d.s][1]%60).padStart(2,'0')}</a></p>`:''}</div></div><div class="ph" aria-label="Photographs">${d.p.map((r,i)=>`<button data-i="${i}" style="--r:${r}" aria-label="Open photograph ${i+1}"><img src="p/${d.s}/${i}.jpg" alt="" decoding="async"${i<6?'':' loading="lazy"'} ${LD}></button>`).join('')}<i></i></div><a class="next" href="#${n.s}" data-s="${n.s}"><p>Next</p><img src="c/${n.s}.jpg" loading="lazy" alt=""><h2>${E(n.t)}</h2></a>`;
- $('home').hidden=true;$('book').hidden=false;document.title=d.t;scrollTo(0,0);
+ $('home').hidden=true;$('book').hidden=false;document.title=d.t;scrollTo(0,0);fitT();
  pk=shots(d);
  if(push)try{history.pushState({s},'')}catch(e){}};
 // viewer: a carousel that follows the finger. P is the track position, Z the zoom of the photograph in front
