@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://davilk7.github.io/ingeir-djuvik-bookbinder/sitemap.xml
